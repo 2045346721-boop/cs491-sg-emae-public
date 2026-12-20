@@ -67,3 +67,7 @@ On GitHub, open **Actions**, select **SQA Pipeline**, and open the run. In **Art
 | `junit-reports` | Surefire XML and text results, plus the Maven execution log |
 | `jacoco-coverage` | HTML, XML, and CSV coverage reports. Extract the archive and open `index.html`. |
 | `system-execution-report` | The fresh `System_Execution_Report.txt` from the CI system check |
+
+## Failure Detection Demo
+
+The [public baseline run](https://github.com/2045346721-boop/cs491-sg-emae-public/actions/runs/50672035714) recorded the known UT-03 failure. On `ci-failure-demo`, the [demonstration run](https://github.com/2045346721-boop/cs491-sg-emae-public/actions/runs/50672099738) flagged UT-01 when its expected value was changed from `12.5` to `99.0`. The [restoration run](https://github.com/2045346721-boop/cs491-sg-emae-public/actions/runs/50672328141) reran the original assertion. The temporary change stayed on the demo branch.
