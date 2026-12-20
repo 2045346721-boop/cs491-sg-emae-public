@@ -1,0 +1,82 @@
+name: SQA Pipeline
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, test, and collect reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 21 and the Maven cache
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compile with Maven
+        id: compile
+        run: |
+          mvn --version
+          mvn -B -ntp clean compile
+
+      - name: Run all JUnit tests with Maven
+        shell: bash
+        run: mvn -B -ntp verify 2>&1 | tee target/maven-verify.log
+
+      - name: Generate or verify the JaCoCo report
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: |
+          # Surefire failures stop the Maven lifecycle before the verify phase.
+          if [ ! -s target/site/jacoco/index.html ]; then
+            mvn -B -ntp jacoco:report
+          fi
+          test -s target/site/jacoco/index.html
+          test -s target/site/jacoco/jacoco.xml
+          test -s target/site/jacoco/jacoco.csv
+
+      - name: Run the sample system test and save its report
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          mkdir -p target/system-execution
+          cd target/system-execution
+          java -Duser.language.format=en -Duser.country.format=US -cp ../classes Main
+          diff -u ../../System_Execution_Report.txt System_Execution_Report.txt
+
+      - name: Upload JUnit reports and Maven log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: junit-reports
+          path: |
+            target/surefire-reports/
+            target/maven-verify.log
+
+      - name: Upload JaCoCo report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-coverage
+          path: target/site/jacoco/
+
+      - name: Upload system execution report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: system-execution-report
+          path: target/system-execution/System_Execution_Report.txt

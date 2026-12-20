@@ -1,0 +1,11 @@
+
+--------------------------------------------------
+               PROCESSED RECORDS REPORT           
+--------------------------------------------------
+ Record 1: [ID: 101 | Name: Beta Item    | Value:   200.00]
+ Record 2: [ID: 102 | Name: Alpha Item   | Value:   150.50]
+ Record 3: [ID: 104 | Name: Gamma Item   | Value:    75.25]
+--------------------------------------------------
+ Total Records Processed: 3
+ Aggregate Total Value:   $425.75
+--------------------------------------------------

@@ -1,0 +1,21 @@
+# Maven build output and local caches
+/target/
+/CI_Report.md
+/CI_Report.pdf
+/Report_Materials/CI_Evidence/
+/.m2/
+/.phase1-maven/
+/.phase2-maven/
+
+# IntelliJ IDEA project metadata and output
+/.idea/
+/out/
+*.iml
+*.ipr
+*.iws
+
+# Operating system metadata and JVM crash logs
+.DS_Store
+Thumbs.db
+hs_err_pid*.log
+replay_pid*.log
