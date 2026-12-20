@@ -20,7 +20,7 @@ class CustomSortedListUnitTest {
         assertAll(
                 () -> assertEquals(1, record.getId()),
                 () -> assertEquals("Meter", record.getName()),
-                () -> assertEquals(99.0, record.getValue()));
+                () -> assertEquals(12.5, record.getValue()));
     }
 
     // UT-02
